@@ -44,8 +44,12 @@ fun! CompleteContacts(findstart, base)
     " find contacts matching with "a:base"
     let res = []
     for m in readfile(expand(g:mutt_aliases_path))
+      if m =~ '^\s*#'
+        continue
+      endif
       let c = join( split(m)[2:] )
       if tolower(c) =~ tolower(a:base)
+        let c = substitute(c, ' #.*', '', '')
         call add(res, c)
       endif
     endfor
