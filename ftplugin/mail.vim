@@ -50,6 +50,7 @@ fun! CompleteContacts(findstart, base)
       let c = join( split(m)[2:] )
       if tolower(c) =~ tolower(a:base)
         let c = substitute(c, ' #.*', '', '')
+        let c .= ', '
         call add(res, c)
       endif
     endfor
